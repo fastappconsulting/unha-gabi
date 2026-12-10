@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebimba'Style Studio · Gabi Rebimbas, nail designer e esteticista</title>
+<meta name="description" content="Unhas de gel, verniz, pedicure, depilação a laser e a cera, cuidados de rosto e extensão de pestanas. Preçário e marcações pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+/* Proposta PageCore para o Rebimba'Style Studio.
+   Cores e letras tiradas da marca dela: o "RS" em didone, o preçário em mármore com ramos castanhos
+   e o rosa das unhas. A assinatura é a moldura em forma de unha (amêndoa) no topo. */
+:root {
+  --marmore: #F8F5F3;
+  --leite: #FFFFFF;
+  --blush: #F4DFDF;
+  --rosa: #D7909B;
+  --moca: #8A6658;
+  --tinta: #241D1C;
+  --cinza: #6B5F5C;
+  --linha: #E7DDD8;
+  --didone: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --texto: 'Jost', 'Segoe UI', system-ui, sans-serif;
+  --script: 'Mrs Saint Delafield', cursive;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body {
+  margin: 0;
+  background: var(--marmore);
+  color: var(--tinta);
+  font: 400 17px/1.6 var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--moca); outline-offset: 3px; border-radius: 4px; }
+.envolve { width: min(1200px, 100% - 48px); margin-inline: auto; }
+
+/* ---------- topo ---------- */
+.topo {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(248, 245, 243, .92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linha);
+}
+.topo .envolve { display: flex; align-items: center; gap: 28px; height: 78px; }
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
+.marca img { height: 44px; width: auto; }
+.marca span { display: grid; line-height: 1.05; }
+.marca b { font: 500 15px/1.1 var(--didone); letter-spacing: .2em; text-transform: uppercase; }
+.marca i { font: italic 400 14px/1.2 var(--didone); color: var(--moca); }
+.menu { display: flex; gap: 26px; }
+.menu a { text-decoration: none; font-size: 15px; color: var(--cinza); }
+.menu a:hover { color: var(--tinta); }
+
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px; border-radius: 999px;
+  font: 500 16px/1 var(--texto); text-decoration: none; white-space: nowrap;
+  border: 1.5px solid var(--tinta); transition: background-color .2s, color .2s;
+}
+.botao svg { width: 20px; height: 20px; flex: none; }
+.botao-cheio { background: var(--tinta); color: var(--leite); }
+.botao-cheio:hover { background: #3a2f2d; }
+.botao-linha { background: transparent; color: var(--tinta); }
+.botao-linha:hover { background: var(--leite); }
+.topo .botao { min-height: 44px; padding: 0 20px; font-size: 15px; }
+
+/* ---------- abertura ---------- */
+.abertura { position: relative; overflow: hidden; padding: 0; }
+.abertura .envolve { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 40px; padding: 64px 0 120px; }
+.ola { font: 400 76px/1 var(--script); color: var(--moca); margin: 0 0 -6px -4px; }
+h1 {
+  font: 400 clamp(46px, 6.4vw, 92px)/.98 var(--didone);
+  letter-spacing: -.015em; margin: 0 0 28px;
+}
+.abertura p.sub { font-size: 19px; color: var(--cinza); max-width: 33em; margin: 0 0 34px; }
+.abertura p.sub strong { color: var(--tinta); font-weight: 500; }
+.acoes { display: flex; flex-wrap: wrap; gap: 14px; }
+.redes { display: flex; gap: 18px; margin-top: 30px; align-items: center; font-size: 15px; color: var(--cinza); }
+.redes a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.redes a:hover { color: var(--tinta); }
+.redes svg { width: 20px; height: 20px; }
+
+.vitrine { position: relative; justify-self: center; width: min(400px, 100%); aspect-ratio: 400 / 530; }
+.vitrine .ramo { position: absolute; inset: -60px -90px auto auto; width: 260px; height: 360px; z-index: 0; }
+.unha {
+  position: relative; z-index: 1; width: 100%; height: 100%;
+  clip-path: url(#forma-unha);
+  background: var(--blush);
+}
+.unha img { width: 100%; height: 100%; object-fit: cover; }
+.unha-contorno { position: absolute; inset: -14px; z-index: 0; width: calc(100% + 28px); height: calc(100% + 28px); }
+.retrato {
+  position: absolute; z-index: 2; left: -54px; bottom: -34px;
+  width: 148px; aspect-ratio: 1; border-radius: 50%;
+  border: 6px solid var(--marmore); overflow: hidden; background: var(--blush);
+  box-shadow: 0 10px 30px rgba(36, 29, 28, .12);
+}
+.retrato img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.assinatura {
+  position: absolute; z-index: 2; left: 110px; bottom: -70px; margin: 0;
+  font: italic 400 15px/1.3 var(--didone); color: var(--cinza);
+}
+.assinatura b { display: block; font: 400 30px/1 var(--script); color: var(--tinta); }
+
+/* ---------- secções ---------- */
+section { padding: 96px 0; }
+h2 { font: 400 clamp(36px, 4.4vw, 56px)/1.05 var(--didone); letter-spacing: -.01em; margin: 0 0 14px; }
+.titulo-script { font: 400 clamp(64px, 8vw, 104px)/1 var(--script); color: var(--tinta); margin: 0 0 6px; }
+.intro { color: var(--cinza); max-width: 36em; margin: 0 0 40px; }
+
+/* ---------- preçário ---------- */
+.precario { position: relative; background: var(--leite); }
+.precario .ramo { display: block; width: 190px; height: 280px; margin: 34px 0 0 18px; pointer-events: none; }
+.precario .envolve { position: relative; display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 64px; }
+.precario-cabeca { position: sticky; top: 120px; align-self: start; }
+.separadores { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.separadores button {
+  all: unset; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline;
+  padding: 12px 18px; border-radius: 999px; font: 400 22px/1.2 var(--didone); color: var(--cinza);
+}
+.separadores button small { font: 400 13px/1 var(--texto); color: var(--cinza); }
+.separadores button:hover { color: var(--tinta); background: var(--marmore); }
+.separadores button[aria-selected="true"] { background: var(--blush); color: var(--tinta); }
+.separadores button:focus-visible { outline: 2px solid var(--moca); }
+.folha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 56px; align-content: start; }
+.grupo h3 { font: italic 400 26px/1.1 var(--didone); margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--linha); }
+.grupo ul { list-style: none; margin: 0; padding: 0; }
+.linha-preco a {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 10px;
+  padding: 9px 10px; margin: 0 -10px; border-radius: 10px; text-decoration: none;
+}
+.linha-preco a:hover { background: var(--marmore); }
+.linha-preco .nome { font-size: 17px; }
+.linha-preco .pontos { border-bottom: 1.5px dotted #CDBFB8; transform: translateY(-5px); }
+.linha-preco .valor { font: 500 19px/1 var(--didone); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.linha-preco .moeda { font: 400 .8em/1 var(--texto); margin-left: .22em; }
+.linha-preco .nota { grid-column: 1 / -1; font-size: 14px; line-height: 1.4; color: var(--cinza); margin-top: -2px; }
+.aviso-precos { grid-column: 1 / -1; font-size: 15px; color: var(--cinza); margin: 0; }
+
+/* ---------- trabalhos ---------- */
+.cabeca-linha { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+.cabeca-linha .intro { margin: 0; }
+.grelha { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.grelha img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; background: var(--blush); }
+
+/* ---------- estúdio ---------- */
+.estudio { background: var(--blush); }
+.estudio .envolve { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.fotos-estudio { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; align-items: end; }
+.fotos-estudio img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px 4px 4px; }
+.fotos-estudio img + img { aspect-ratio: 3 / 4; }
+.passos { list-style: none; margin: 30px 0 34px; padding: 0; display: grid; gap: 18px; }
+.passos li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: baseline; }
+.passos b { font: italic 400 30px/1 var(--didone); color: var(--moca); }
+.passos span { font-size: 18px; }
+.nota-proposta {
+  display: inline-block; margin-top: 22px; padding: 10px 16px; border: 1.5px dashed var(--moca); border-radius: 12px;
+  font-size: 14px; color: var(--moca); background: rgba(255, 255, 255, .5);
+}
+
+/* ---------- rodapé ---------- */
+.fecho { padding: 88px 0 40px; text-align: center; }
+.fecho .titulo-script { margin-bottom: 0; }
+.fecho p { color: var(--cinza); margin: 6px 0 30px; }
+.fecho .acoes { justify-content: center; }
+.rodape { border-top: 1px solid var(--linha); margin-top: 72px; padding-top: 26px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--cinza); }
+.rodape a { text-decoration: none; }
+.rodape a:hover { color: var(--tinta); text-decoration: underline; }
+.rodape a b { font-weight: 500; color: var(--tinta); }
+
+.barra-marcar { display: none; }
+
+/* ---------- telemóvel ---------- */
+@media (max-width: 860px) {
+  body { font-size: 16px; }
+  .envolve { width: min(100% - 36px, 560px); }
+  .topo .envolve { height: 66px; gap: 12px; }
+  .marca img { height: 38px; }
+  .marca b { font-size: 13px; letter-spacing: .16em; }
+  .marca i { font-size: 13px; }
+  .menu { display: none; }
+  .topo .botao { min-height: 40px; padding: 0 16px; font-size: 14px; }
+  .abertura .envolve { grid-template-columns: minmax(0, 1fr); gap: 54px; padding: 30px 0 100px; }
+  .ola { font-size: 58px; }
+  h1 { font-size: 46px; margin-bottom: 20px; }
+  .abertura p.sub { font-size: 17px; margin-bottom: 26px; }
+  .acoes .botao { flex: 1 1 100%; }
+  .redes { margin-top: 22px; }
+  .vitrine { width: 270px; }
+  .vitrine .ramo { inset: -46px -70px auto auto; width: 190px; height: 260px; }
+  .retrato { width: 112px; left: -30px; bottom: -28px; border-width: 5px; }
+  .assinatura { left: 92px; bottom: -64px; font-size: 14px; }
+  .assinatura b { font-size: 26px; }
+  section { padding: 68px 0; }
+  .precario .envolve { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .precario .ramo { display: none; }
+  .precario-cabeca { position: static; }
+  .separadores { flex-direction: row; gap: 6px; overflow-x: auto; margin: 0 -18px; padding: 4px 18px 6px; scrollbar-width: none; }
+  .separadores button { flex: none; padding: 10px 16px; font-size: 18px; border: 1px solid var(--linha); }
+  .separadores button small { display: none; }
+  .folha { grid-template-columns: 1fr; gap: 34px; }
+  .grelha { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .estudio .envolve { grid-template-columns: 1fr; gap: 36px; }
+  .fecho { padding-bottom: 110px; }
+  .rodape { flex-direction: column; margin-top: 48px; }
+  .barra-marcar {
+    display: flex; position: fixed; z-index: 30; left: 12px; right: 12px; bottom: 12px;
+    box-shadow: 0 12px 30px rgba(36, 29, 28, .25);
+    transform: translateY(140%); transition: transform .3s ease;
+  }
+  .mostra-barra .barra-marcar { transform: none; }
+  .captura .barra-marcar { display: none; }
+}
+</style>
+</head>
+<body>
+<!-- forma de unha (amêndoa), usada na moldura da abertura -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <clipPath id="forma-unha" clipPathUnits="objectBoundingBox">
+    <path d="M.5 0C.8 .015 1 .3 1 .6V.86C1 .955 .9 1 .5 1S0 .955 0 .86V.6C0 .3 .2 .015 .5 0Z"/>
+  </clipPath>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></symbol>
+</svg>
+
+<header class="topo">
+  <div class="envolve">
+    <a class="marca" href="#inicio" aria-label="Rebimba'Style Studio, início">
+      <img src="fotos/logo-rs.png" alt="" width="432" height="384">
+      <span><b>Rebimba'Style</b><i>Studio</i></span>
+    </a>
+    <nav class="menu" aria-label="Secções">
+      <a href="#precario">Preçário</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#estudio">Estúdio</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="botao botao-cheio" data-whatsapp href="#contacto"><svg><use href="#i-whatsapp"/></svg>Marcar</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="abertura">
+    <div class="envolve">
+      <div>
+        <p class="ola">Bem-vinda,</p>
+        <h1>Onde a beleza encontra o cuidado.</h1>
+        <p class="sub">Sou a <strong>Gabi Rebimbas</strong>, nail designer e esteticista. Unhas de gel e verniz, pedicure, depilação a laser e a cera, cuidados de rosto e pestanas.</p>
+        <div class="acoes">
+          <a class="botao botao-cheio" data-whatsapp href="#contacto"><svg><use href="#i-whatsapp"/></svg>Marcar pelo WhatsApp</a>
+          <a class="botao botao-linha" href="#precario">Ver preçário</a>
+        </div>
+        <div class="redes">
+          <a href="#" aria-label="Instagram"><svg><use href="#i-instagram"/></svg>Instagram</a>
+          <a href="#" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg>TikTok</a>
+        </div>
+      </div>
+      <div class="vitrine">
+        <svg class="ramo" data-ramo="3" aria-hidden="true"></svg>
+        <svg class="unha-contorno" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 0C80 1.5 100 30 100 60V86C100 95.5 90 100 50 100S0 95.5 0 86V60C0 30 20 1.5 50 0Z" fill="none" stroke="#8A6658" stroke-width=".35" vector-effect="non-scaling-stroke" style="stroke-width:1.2px"/>
+        </svg>
+        <div class="unha"><img src="fotos/flores-3d-rosa.jpg" alt="Unhas compridas em rosa com francesa branca e flores em relevo"></div>
+        <div class="retrato"><img src="fotos/gabi-retrato.jpg" alt="Gabi Rebimbas"></div>
+        <p class="assinatura"><b>Gabi Rebimbas</b>nail designer e esteticista</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="precario" id="precario">
+    <div class="envolve">
+      <div class="precario-cabeca">
+        <h2 class="titulo-script">Preçário</h2>
+        <p class="intro">Escolhe o serviço e marca pelo WhatsApp: a mensagem já vai escrita.</p>
+        <div class="separadores" role="tablist" aria-label="Categorias do preçário"></div>
+        <svg class="ramo" data-ramo="5" aria-hidden="true"></svg>
+      </div>
+      <div class="folha" id="folha" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="trabalhos">
+    <div class="envolve">
+      <div class="cabeca-linha">
+        <div>
+          <h2>Trabalhos recentes</h2>
+          <p class="intro">Do gel natural à nail art desenhada à mão.</p>
+        </div>
+        <a class="botao botao-linha" href="#"><svg><use href="#i-instagram"/></svg>Ver mais no Instagram</a>
+      </div>
+      <div class="grelha">
+        <img src="fotos/maos-vermelho-bengala.jpg" alt="Unhas vermelhas cromadas com bengalas de Natal e azevinho" loading="lazy">
+        <img src="fotos/francesa-estrelas.jpg" alt="Francesa em azul claro com estrelas prateadas" loading="lazy">
+        <img src="fotos/tip-quebra-nozes.jpg" alt="Quebra-nozes pintado à mão numa unha" loading="lazy">
+        <img src="fotos/flores-azul-dourado.jpg" alt="Flores azuis e douradas sobre rosa" loading="lazy">
+        <img src="fotos/maos-verde-azevinho.jpg" alt="Verde com brilho e azevinho" loading="lazy">
+        <img src="fotos/tip-flor-rosa.jpg" alt="Flor rosa pintada sobre branco leitoso" loading="lazy">
+        <img src="fotos/tip-pai-natal.jpg" alt="Pai Natal de óculos escuros pintado numa unha" loading="lazy">
+        <img src="fotos/francesa-azul-pontos.jpg" alt="Francesa branca com pontos e azul" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="estudio" id="estudio">
+    <div class="envolve">
+      <div class="fotos-estudio">
+        <img src="fotos/estudio.jpg" alt="O estúdio: mesa de manicure branca, cadeira e certificados na parede" loading="lazy">
+        <img src="fotos/depilacao-cera.jpg" alt="A Gabi a fazer depilação a cera numa cliente" loading="lazy">
+      </div>
+      <div>
+        <h2>O estúdio</h2>
+        <p class="intro" style="margin-bottom:0">Unhas, laser, cera, rosto e pestanas no mesmo espaço, com marcação.</p>
+        <ol class="passos" aria-label="Como marcar">
+          <li><b>1</b><span>Escolhe o serviço no preçário.</span></li>
+          <li><b>2</b><span>Envia a mensagem pelo WhatsApp, já vai escrita.</span></li>
+          <li><b>3</b><span>Combinamos o dia e a hora.</span></li>
+        </ol>
+        <a class="botao botao-cheio" data-whatsapp href="#contacto"><svg><use href="#i-whatsapp"/></svg>Marcar pelo WhatsApp</a>
+        <br><span class="nota-proposta">Proposta: aqui entram a morada, o mapa e o horário do estúdio.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="fecho" id="contacto">
+    <div class="envolve">
+      <h2 class="titulo-script">Fala comigo</h2>
+      <p>Marcações e dúvidas pelo WhatsApp.</p>
+      <div class="acoes">
+        <a class="botao botao-cheio" data-whatsapp href="#contacto"><svg><use href="#i-whatsapp"/></svg>Abrir o WhatsApp</a>
+        <a class="botao botao-linha" href="#"><svg><use href="#i-instagram"/></svg>Instagram</a>
+        <a class="botao botao-linha" href="#"><svg><use href="#i-tiktok"/></svg>TikTok</a>
+      </div>
+      <footer class="rodape">
+        <span>© 2026 Rebimba'Style Studio, Gabi Rebimbas</span>
+        <a href="https://pagecore.pt" target="_blank" rel="noopener">Site criado por <b>PageCore.pt</b></a>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<a class="botao botao-cheio barra-marcar" data-whatsapp href="#contacto"><svg><use href="#i-whatsapp"/></svg>Marcar pelo WhatsApp</a>
+
+<script>
+// Número de WhatsApp do estúdio (só dígitos, com 351). Vazio na proposta: os botões levam ao contacto.
+const WHATSAPP = '';
+
+// Preçário tal como está nas imagens do Instagram (dez. 2026). Valores em euros; [a, b] = de a até b.
+const PRECARIO = [
+  { id: 'unhas', nome: 'Unhas', grupos: [
+    { titulo: 'Gel', itens: [
+      ['Gel na unha natural', 22], ['Manutenção', 20], ['Gel com extensão', 25],
+      ['Manutenção de extensão', 20, 'Inclui 2 unhas partidas'],
+      ['SPA mãos', 10], ['Aplicação + SPA', 30], ['Manutenção + SPA', 25] ] },
+    { titulo: 'Verniz', itens: [ ['Manicure simples', 10], ['Manicure completa', 14] ] },
+    { titulo: 'Pedicure', itens: [ ['Pedicure completa', 17], ['Pedicure com gel ou verniz gel', 22] ] },
+  ]},
+  { id: 'laser', nome: 'Laser', grupos: [
+    { titulo: 'Zonas', itens: [
+      ['Perna inteira', 35], ['Meia perna', 30], ['Virilha', 22.5], ['Barriga', 25], ['Costas', 25],
+      ['Axilas', 17.5], ['Braços', 20], ['Queixo', 12], ['Buço', 10] ] },
+    { titulo: 'Packs', itens: [
+      ['Perna inteira + virilha', 40], ['Perna inteira + axila', 37.5], ['Perna inteira + virilha + axila', 47.5],
+      ['Virilha + axila', 35.5], ['Virilha + axila + buço', 38], ['Barriga + costas', 30], ['Queixo + buço', 17.5],
+      ['Corpo completo', 50, 'Perna inteira, virilha, axila e buço'],
+      ['Corpo completo Premium', 60, 'Perna inteira, virilha, barriga, costas, axila e rosto'] ] },
+  ]},
+  { id: 'cera', nome: 'Cera', grupos: [
+    { titulo: 'Zonas', itens: [
+      ['Perna inteira', 20], ['Meia perna', 10], ['Virilha', 12.5], ['Barriga', 15], ['Costas', 17.5],
+      ['Axilas', 7.5], ['Braços', 13], ['Queixo', 8], ['Buço', 5], ['Sobrancelha', 7] ] },
+    { titulo: 'Combinações', itens: [
+      ['Rosto', 8, 'Buço e sobrancelha'],
+      ['Corpo completo', 35, 'Perna inteira, virilha, axila e buço'],
+      ['Corpo completo Premium', 85.5, 'Perna inteira, virilha, barriga, costas, axila e rosto'] ] },
+  ]},
+  { id: 'rosto', nome: 'Rosto', grupos: [
+    { titulo: 'Tratamentos', itens: [
+      ['Limpeza de pele', 20], ['Tratamento de pele', [27, 63]], ['Multimasking', 25],
+      ['Limpeza + tratamento', [34, 70]], ['Limpeza + multimasking', 30] ] },
+    { titulo: 'Fototerapia e SPA', itens: [ ['Fototerapia', 30], ['Limpeza + fototerapia', 40], ['SPA facial', 65] ] },
+  ]},
+  { id: 'pestanas', nome: 'Pestanas', grupos: [
+    { titulo: 'Extensão', itens: [ ['Extensão de pestanas', 30], ['Manutenção', 20] ] },
+  ]},
+];
+
+const euros = v => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace('.', ',')) + ' €';
+const preco = v => Array.isArray(v) ? `${v[0]}–${euros(v[1])}` : euros(v);
+const precoHtml = v => esc(preco(v)).replace(/ €$/, '<span class="moeda">€</span>');
+const linkWhats = texto => WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}` : '#contacto';
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+document.querySelectorAll('[data-whatsapp]').forEach(a => {
+  a.href = linkWhats('Olá Gabi! Queria fazer uma marcação.');
+  if (WHATSAPP) { a.target = '_blank'; a.rel = 'noopener'; }
+});
+
+const separadores = document.querySelector('.separadores');
+const folha = document.getElementById('folha');
+function mostrar(id) {
+  const cat = PRECARIO.find(c => c.id === id) || PRECARIO[0];
+  separadores.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.id === cat.id)));
+  folha.innerHTML = cat.grupos.map(g => `
+    <div class="grupo"><h3>${esc(g.titulo)}</h3><ul>${g.itens.map(([nome, v, nota]) => {
+      const texto = `Olá Gabi! Queria marcar: ${nome}${cat.id === 'laser' || cat.id === 'cera' ? ` (${cat.nome.toLowerCase()})` : ''}, ${preco(v)}.`;
+      return `<li class="linha-preco"><a href="${linkWhats(texto)}"${WHATSAPP ? ' target="_blank" rel="noopener"' : ''}>
+        <span class="nome">${esc(nome)}</span><span class="pontos" aria-hidden="true"></span><span class="valor">${precoHtml(v)}</span>
+        ${nota ? `<span class="nota">${esc(nota)}</span>` : ''}</a></li>`;
+    }).join('')}</ul></div>`).join('');
+}
+separadores.innerHTML = PRECARIO.map(c => {
+  const n = c.grupos.reduce((s, g) => s + g.itens.length, 0);
+  return `<button role="tab" data-id="${c.id}">${c.nome}<small>${n} serviços</small></button>`;
+}).join('');
+separadores.addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostrar(b.dataset.id); });
+mostrar(new URLSearchParams(location.search).get('cat') || 'unhas');
+
+// Ramos desenhados a traço, como os do preçário em papel (mesma semente = mesmo ramo).
+function ramo(svg, semente) {
+  let s = semente * 9301 + 49297;
+  const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const W = 200, H = 300, NS = 'http://www.w3.org/2000/svg';
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const cor = '#8A6658';
+  const add = (tag, at) => { const el = document.createElementNS(NS, tag); for (const k in at) el.setAttribute(k, at[k]); svg.appendChild(el); return el; };
+  // caule: curva de baixo para cima
+  const p0 = [40 + rnd() * 30, H - 6], p1 = [W * .15, H * .55], p2 = [W * .75, H * .45], p3 = [W * .55 + rnd() * 30, 18];
+  const bez = (t, i) => (1 - t) ** 3 * p0[i] + 3 * (1 - t) ** 2 * t * p1[i] + 3 * (1 - t) * t * t * p2[i] + t ** 3 * p3[i];
+  add('path', { d: `M${p0}C${p1} ${p2} ${p3}`, fill: 'none', stroke: cor, 'stroke-width': 1.3, 'stroke-linecap': 'round' });
+  const folhas = 9;
+  for (let k = 0; k < folhas; k++) {
+    const t = .12 + k * (.82 / folhas);
+    const x = bez(t, 0), y = bez(t, 1);
+    const dx = bez(t + .01, 0) - x, dy = bez(t + .01, 1) - y;
+    const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    const lado = k % 2 ? 1 : -1;
+    const L = 30 + rnd() * 16 - k * 1.2, Lw = L * .34;
+    const cheia = rnd() < .38;
+    const g = add('g', { transform: `translate(${x} ${y}) rotate(${ang + lado * (48 + rnd() * 14)})` });
+    const folha = document.createElementNS(NS, 'path');
+    folha.setAttribute('d', `M0 0C${L * .3} ${-Lw} ${L * .75} ${-Lw * .9} ${L} 0C${L * .75} ${Lw * .9} ${L * .3} ${Lw} 0 0Z`);
+    folha.setAttribute('fill', cheia ? cor : 'none');
+    folha.setAttribute('fill-opacity', cheia ? .85 : 0);
+    folha.setAttribute('stroke', cor); folha.setAttribute('stroke-width', 1.1);
+    g.appendChild(folha);
+    if (!cheia) {
+      const nervura = document.createElementNS(NS, 'path');
+      nervura.setAttribute('d', `M2 0L${L * .85} 0`); nervura.setAttribute('stroke', cor); nervura.setAttribute('stroke-width', .8);
+      g.appendChild(nervura);
+    }
+  }
+  // botões de flor na ponta e num ramo lateral
+  const flor = (x, y, r, rot) => {
+    const g = add('g', { transform: `translate(${x} ${y}) rotate(${rot})` });
+    for (const a of [-38, 0, 38]) {
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', `M0 0C${-r * .5} ${-r * .6} ${-r * .3} ${-r * 1.3} 0 ${-r * 1.5}C${r * .3} ${-r * 1.3} ${r * .5} ${-r * .6} 0 0Z`);
+      p.setAttribute('transform', `rotate(${a})`); p.setAttribute('fill', 'none'); p.setAttribute('stroke', cor); p.setAttribute('stroke-width', 1.1);
+      g.appendChild(p);
+    }
+    const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 2.2); c.setAttribute('fill', cor); g.appendChild(c);
+  };
+  flor(p3[0], p3[1] + 4, 11, 8);
+  const tb = .55, bx = bez(tb, 0), by = bez(tb, 1);
+  add('path', { d: `M${bx} ${by}q22 -14 34 -40`, fill: 'none', stroke: cor, 'stroke-width': 1.1 });
+  flor(bx + 34, by - 38, 8, 24);
+}
+document.querySelectorAll('svg[data-ramo]').forEach(svg => ramo(svg, Number(svg.dataset.ramo)));
+
+// a barra fixa do telemóvel só aparece quando os botões da abertura saem do ecrã
+new IntersectionObserver(([e]) => document.body.classList.toggle('mostra-barra', !e.isIntersecting))
+  .observe(document.querySelector('.abertura .acoes'));
+
+document.fonts.ready.then(() => document.body.dataset.pronto = '1');
+</script>
+</body>
+</html>
